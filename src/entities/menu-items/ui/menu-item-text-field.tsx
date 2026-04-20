@@ -12,19 +12,37 @@ type Props = {
 export const MenuItemTextField: FC<Props> = memo(
   ({ onChange, value, label }) => {
     return (
-      <MenuItem>
+      <MenuItem
+        sx={{
+          py: 2,
+          px: 2,
+        }}
+      >
         <TextField
-          sx={{
-            width: "100%",
-            label: { color: "#ffffff" },
-            input: { color: "#ffffff" },
-          }}
+          fullWidth
           id="outlined-basic"
           label={label}
           variant="outlined"
           color="primary"
           onChange={onChange}
           value={value}
+          sx={{
+            "& .MuiOutlinedInput-root": {
+              backgroundColor: "#f8fafc",
+              "& fieldset": {
+                borderColor: "#e2e8f0",
+              },
+              "&:hover fieldset": {
+                borderColor: "#cbd5e1",
+              },
+              "&.Mui-focused fieldset": {
+                borderColor: "#2563eb",
+              },
+            },
+            "& .MuiInputBase-input": {
+              color: "#1e293b",
+            },
+          }}
         />
       </MenuItem>
     );

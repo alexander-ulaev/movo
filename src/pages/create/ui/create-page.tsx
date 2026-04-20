@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
 
+import styled from "@emotion/styled";
 import { MenuList } from "@mui/material";
 
 import {
@@ -11,6 +12,16 @@ import { Map } from "@/features/map";
 import { GpxLayer } from "@/features/map-layers/gpx-layer";
 import { MenuItemUploadGpx } from "@/features/menu-item-upload-gpx";
 import { saveFileToOPFS } from "@/shared/utils";
+
+const CreatePanel = styled.div`
+  width: 100%;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.06);
+  margin-bottom: 56px;
+  overflow-y: auto;
+  max-height: 40vh;
+`;
 
 export const Create = () => {
   const [gpx, setGpx] = useState<string | null>(null);
@@ -41,19 +52,20 @@ export const Create = () => {
   return (
     <>
       <Map>{gpx && <GpxLayer gpx={gpx} />}</Map>
-      {/* TODO: какой-то косяк в верстке на телефоне... */}
-      <MenuList sx={{ marginBottom: "112px" }}>
-        {!gpx && <MenuItemUploadGpx onChangeGpx={onChangeGpx} />}
-        {gpx && (
-          <MenuItemTextField
-            value={fileName}
-            onChange={onNameChange}
-            label="имя"
-          />
-        )}
-        {gpx && <MenuItemSave onClick={onSave} />}
-        {gpx && <MenuItemCancel onClick={onCancel} />}
-      </MenuList>
+      <CreatePanel>
+        <MenuList sx={{ p: 2 }}>
+          {!gpx && <MenuItemUploadGpx onChangeGpx={onChangeGpx} />}
+          {gpx && (
+            <MenuItemTextField
+              value={fileName}
+              onChange={onNameChange}
+              label="Имя маршрута"
+            />
+          )}
+          {gpx && <MenuItemSave onClick={onSave} />}
+          {gpx && <MenuItemCancel onClick={onCancel} />}
+        </MenuList>
+      </CreatePanel>
     </>
   );
 };
