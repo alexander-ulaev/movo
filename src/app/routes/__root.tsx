@@ -8,9 +8,10 @@ import { Menu } from "@/widgests/menu";
 
 const Root = styled.div`
   width: 100%;
+  height: 100vh;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  overflow: hidden;
 `;
 
 const Main = styled.div`

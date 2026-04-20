@@ -4,6 +4,16 @@ import CreateIcon from "@mui/icons-material/Create";
 import RouteIcon from "@mui/icons-material/Route";
 import { BottomNavigationAction } from "@mui/material";
 import BottomNavigation from "@mui/material/BottomNavigation";
+import styled from "@emotion/styled";
+
+const StyledBottomNavigation = styled(BottomNavigation)`
+  width: 100%;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+`;
 
 export const Menu = () => {
   const navigate = useNavigate();
@@ -14,22 +24,39 @@ export const Menu = () => {
   };
 
   return (
-    <BottomNavigation
-      sx={{ width: "100%", position:"absolute", bottom:0 }}
+    <StyledBottomNavigation
       value={router.location.pathname}
       onChange={handleChange}
+      sx={{
+        backgroundColor: "#ffffff",
+        borderTop: "1px solid #e2e8f0",
+        boxShadow: "0 -1px 3px 0 rgb(0 0 0 / 0.1)",
+      }}
     >
-      <BottomNavigationAction label="Маршруты" value="/" icon={<RouteIcon />} />
-      {/* <BottomNavigationAction
-        label="Запись"
-        value="/record"
-        icon={<FiberManualRecordIcon />}
-      /> */}
+      <BottomNavigationAction
+        label="Маршруты"
+        value="/"
+        icon={<RouteIcon />}
+        sx={{
+          color: "#94a3b8",
+          "&.Mui-selected": {
+            color: "#2563eb",
+            fontWeight: 600,
+          },
+        }}
+      />
       <BottomNavigationAction
         label="Создать"
         value="/create"
         icon={<CreateIcon />}
+        sx={{
+          color: "#94a3b8",
+          "&.Mui-selected": {
+            color: "#2563eb",
+            fontWeight: 600,
+          },
+        }}
       />
-    </BottomNavigation>
+    </StyledBottomNavigation>
   );
 };
