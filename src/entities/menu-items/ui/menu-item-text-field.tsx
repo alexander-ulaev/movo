@@ -7,10 +7,11 @@ type Props = {
   onChange: React.ChangeEventHandler<HTMLInputElement>;
   value: string | null;
   label: string;
+  placeholder?: string;
 };
 
 export const MenuItemTextField: FC<Props> = memo(
-  ({ onChange, value, label }) => {
+  ({ onChange, value, label, placeholder }) => {
     return (
       <MenuItem
         sx={{
@@ -26,6 +27,7 @@ export const MenuItemTextField: FC<Props> = memo(
           color="primary"
           onChange={onChange}
           value={value}
+          placeholder={placeholder}
           sx={{
             "& .MuiOutlinedInput-root": {
               backgroundColor: "#f8fafc",

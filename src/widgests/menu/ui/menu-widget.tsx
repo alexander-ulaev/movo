@@ -2,6 +2,7 @@ import { useNavigate, useRouterState } from "@tanstack/react-router";
 
 import CreateIcon from "@mui/icons-material/Create";
 import RouteIcon from "@mui/icons-material/Route";
+import FiberManualRecordIcon from "@mui/icons-material/FiberManualRecord";
 import { BottomNavigationAction } from "@mui/material";
 import BottomNavigation from "@mui/material/BottomNavigation";
 import styled from "@emotion/styled";
@@ -53,6 +54,18 @@ export const Menu = () => {
           color: "#94a3b8",
           "&.Mui-selected": {
             color: "#2563eb",
+            fontWeight: 600,
+          },
+        }}
+      />
+      <BottomNavigationAction
+        label="Запись"
+        value="/record"
+        icon={<FiberManualRecordIcon />}
+        sx={{
+          color: "#94a3b8",
+          "&.Mui-selected": {
+            color: "#ef4444",
             fontWeight: 600,
           },
         }}
